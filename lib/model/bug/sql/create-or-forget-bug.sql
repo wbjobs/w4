@@ -4,4 +4,6 @@
 -- ? : fixed
 INSERT INTO bug (name, title, version, fixed, updated_at)
 VALUES (?, ?, ?, ?, DateTime('now'))
-ON CONFLICT DO NOTHING;
+ON CONFLICT (name, title, version) DO UPDATE SET
+  fixed = EXCLUDED.fixed,
+  updated_at = EXCLUDED.updated_at;
